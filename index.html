@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickInvoice Studio — Free Instant Freelance Invoice PDF Generator</title>
+  <meta name="description" content="Create clean, professional PDF invoices in 30 seconds. 100% browser-side, zero signup, multi-currency (USD/EUR/GBP/CNY). Built for freelancers & indie makers." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="logo">Q</div>
+      <div>
+        <span class="brand-name">QuickInvoice Studio</span>
+        <span class="badge" id="planBadge">FREE</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-ghost" id="openLicenseBtn">Have a Pro Key?</button>
+      <a class="btn-pro" id="buyProLink" href="https://wshuai4.gumroad.com/l/quickinvoice-pro" target="_blank" rel="noopener">Unlock Pro — $9 Lifetime</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Editor -->
+    <section class="panel editor no-print">
+      <div class="row-2">
+        <div class="field">
+          <label>Invoice #</label>
+          <input id="invNumber" type="text" value="INV-2026-001" />
+        </div>
+        <div class="field">
+          <label>Currency</label>
+          <select id="currency">
+            <option value="$">USD ($)</option>
+            <option value="€">EUR (€)</option>
+            <option value="£">GBP (£)</option>
+            <option value="¥">CNY / JPY (¥)</option>
+            <option value="S$">SGD (S$)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Issue Date</label>
+          <input id="issueDate" type="date" value="2026-12-20" />
+        </div>
+        <div class="field">
+          <label>Due Date</label>
+          <input id="dueDate" type="date" value="2026-12-27" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>From (Your Name / Studio)</label>
+        <input id="fromName" type="text" value="Alex Chen Studio" />
+        <textarea id="fromDetails" rows="2">hello@alexstudio.dev
+PayPal / Wise: payments@alexstudio.dev</textarea>
+      </div>
+
+      <div class="field">
+        <label>Bill To (Client)</label>
+        <input id="toName" type="text" value="Acme Corp" />
+        <textarea id="toDetails" rows="2">billing@acmecorp.com
+San Francisco, CA</textarea>
+      </div>
+
+      <div class="field">
+        <label>Line Items</label>
+        <div id="itemsList" class="items-list"></div>
+        <button type="button" class="btn-add" id="addItemBtn">+ Add Line Item</button>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Tax (%)</label>
+          <input id="taxRate" type="number" min="0" max="100" step="0.5" value="0" />
+        </div>
+        <div class="field">
+          <label>Discount (%)</label>
+          <input id="discountRate" type="number" min="0" max="100" step="0.5" value="0" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Payment Notes / Terms</label>
+        <textarea id="notes" rows="2">Thank you for your business! Please complete payment within 7 days.</textarea>
+      </div>
+
+      <div class="field">
+        <label>Template Style <span class="hint">(🔒 = Pro)</span></label>
+        <div class="style-pills" id="styleGroup"></div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="hideWatermark" />
+        <span>Remove footer watermark <span class="pro-pill">PRO</span></span>
+      </label>
+
+      <div class="action-row">
+        <button class="btn-primary" id="printPdfBtn">Save / Print Clean PDF</button>
+      </div>
+    </section>
+
+    <!-- Right Live Invoice Paper -->
+    <section class="preview-wrap">
+      <div class="invoice-paper style-classic" id="invoicePaper">
+        <div class="inv-header">
+          <div>
+            <h1 class="inv-title">INVOICE</h1>
+            <div class="inv-num" id="pInvNumber">INV-2026-001</div>
+          </div>
+          <div class="inv-from">
+            <div class="strong" id="pFromName">Alex Chen Studio</div>
+            <div class="pre" id="pFromDetails"></div>
+          </div>
+        </div>
+
+        <div class="inv-meta">
+          <div>
+            <div class="meta-label">BILL TO</div>
+            <div class="strong" id="pToName">Acme Corp</div>
+            <div class="pre" id="pToDetails"></div>
+          </div>
+          <div class="meta-dates">
+            <div><span class="meta-label">ISSUE DATE:</span> <span id="pIssueDate">2026-12-20</span></div>
+            <div><span class="meta-label">DUE DATE:</span> <span id="pDueDate">2026-12-27</span></div>
+          </div>
+        </div>
+
+        <table class="inv-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th class="num">Qty</th>
+              <th class="num">Rate</th>
+              <th class="num">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="pItemsBody"></tbody>
+        </table>
+
+        <div class="inv-totals">
+          <div class="tot-row"><span>Subtotal</span><span id="pSubtotal">$0.00</span></div>
+          <div class="tot-row hidden" id="discountRow"><span>Discount</span><span id="pDiscount">-$0.00</span></div>
+          <div class="tot-row hidden" id="taxRow"><span>Tax</span><span id="pTax">$0.00</span></div>
+          <div class="tot-row grand"><span>Total Due</span><span id="pTotal">$0.00</span></div>
+        </div>
+
+        <div class="inv-notes">
+          <div class="meta-label">NOTES & PAYMENT INSTRUCTIONS</div>
+          <div class="pre" id="pNotes"></div>
+        </div>
+
+        <div class="inv-watermark" id="pWatermark">Created with QuickInvoice Studio · Free Browser Invoice Tool</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pro Modal -->
+  <div class="modal-backdrop hidden no-print" id="licenseModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Unlock QuickInvoice Pro ($9 Lifetime)</h3>
+        <button class="close-btn" id="closeModalBtn">×</button>
+      </div>
+      <p class="modal-desc">One-time $9 payment. No monthly SaaS fees. 100% private in your browser.</p>
+      <ul class="perks">
+        <li>✓ Remove watermark from all PDF invoices</li>
+        <li>✓ Unlock 4 Executive Templates (Swiss Minimal, Stripe Clean, Dark Slate, Agency Bold)</li>
+        <li>✓ Auto-saves your studio details locally for 10-second repeat invoicing</li>
+      </ul>
+      <div class="field">
+        <label>Gumroad License Key</label>
+        <input id="licenseKeyInput" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="verifyKeyBtn">Activate Pro</button>
+        <a class="btn-secondary" id="modalBuyLink" href="https://wshuai4.gumroad.com/l/quickinvoice-pro" target="_blank" rel="noopener">Get License Key ($9)</a>
+      </div>
+      <p class="modal-msg" id="licenseMsg"></p>
+    </div>
+  </div>
+
+  <footer class="footer no-print">
+    <span>QuickInvoice Studio · 100% client-side, your financial data never leaves your browser. Also try <a href="https://cwshuai.github.io/snapcard-studio/" target="_blank">SnapCard Studio</a>.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
