@@ -1,4 +1,12 @@
 const GUMROAD_PRODUCT_ID = "uQUS4_ev5MjzhP3QrKJ0WQ==";
+const ISSUER_STORAGE_KEY = "qi_issuer_v1";
+
+const DEFAULT_ISSUER = {
+  fromName: "Alex Chen Studio",
+  fromDetails: "hello@alexstudio.dev\nPayPal / Wise: payments@alexstudio.dev",
+  currency: "$",
+  notes: "Thank you for your business! Please complete payment within 7 days.",
+};
 
 const STYLES = [
   { id: "classic", name: "Classic Clean", pro: false },
@@ -108,8 +116,84 @@ function updateProUI() {
 function openModal() { $("licenseMsg").textContent = ""; $("licenseModal").classList.remove("hidden"); }
 function closeModal() { $("licenseModal").classList.add("hidden"); }
 
+let savePulseTimer = null;
+
+function formatISODate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function initDefaultDates() {
+  const today = new Date();
+  const due = new Date(today.getTime() + 7 * 86400000);
+  $("issueDate").value = formatISODate(today);
+  $("dueDate").value = formatISODate(due);
+}
+
+function loadIssuerProfile() {
+  try {
+    const raw = localStorage.getItem(ISSUER_STORAGE_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (typeof saved.fromName === "string") $("fromName").value = saved.fromName;
+    if (typeof saved.fromDetails === "string") $("fromDetails").value = saved.fromDetails;
+    if (typeof saved.currency === "string") $("currency").value = saved.currency;
+    if (typeof saved.notes === "string") $("notes").value = saved.notes;
+  } catch {
+    // Ignore storage read errors in restricted browsers
+  }
+}
+
+function saveIssuerProfile() {
+  try {
+    const payload = {
+      fromName: $("fromName").value,
+      fromDetails: $("fromDetails").value,
+      currency: $("currency").value,
+      notes: $("notes").value,
+    };
+    localStorage.setItem(ISSUER_STORAGE_KEY, JSON.stringify(payload));
+    const badge = $("savedBadge");
+    if (badge) {
+      badge.textContent = "✓ Saved locally";
+      badge.classList.add("pulse");
+      clearTimeout(savePulseTimer);
+      savePulseTimer = setTimeout(() => {
+        badge.classList.remove("pulse");
+        badge.textContent = "✓ Auto-saved locally";
+      }, 1200);
+    }
+  } catch {
+    // Ignore quota / privacy mode errors
+  }
+}
+
+function resetIssuerProfile() {
+  try {
+    localStorage.removeItem(ISSUER_STORAGE_KEY);
+  } catch {
+    // Ignore
+  }
+  $("fromName").value = DEFAULT_ISSUER.fromName;
+  $("fromDetails").value = DEFAULT_ISSUER.fromDetails;
+  $("currency").value = DEFAULT_ISSUER.currency;
+  $("notes").value = DEFAULT_ISSUER.notes;
+  const badge = $("savedBadge");
+  if (badge) badge.textContent = "Reset to default";
+  renderPreview();
+}
+
+const ISSUER_FIELDS = ["fromName", "fromDetails", "currency", "notes"];
+
 ["invNumber","currency","issueDate","dueDate","fromName","fromDetails","toName","toDetails","taxRate","discountRate","notes"]
-  .forEach((id) => $(id).addEventListener("input", renderPreview));
+  .forEach((id) => $(id).addEventListener("input", () => {
+    if (ISSUER_FIELDS.includes(id)) saveIssuerProfile();
+    renderPreview();
+  }));
+
+$("resetIssuerBtn").onclick = resetIssuerProfile;
 
 $("addItemBtn").onclick = () => { state.items.push({ desc: "Consulting / Design Service", qty: 1, rate: 100 }); renderItemsEditor(); renderPreview(); };
 $("hideWatermark").onchange = () => {
@@ -150,5 +234,7 @@ $("verifyKeyBtn").onclick = async () => {
   }
 };
 
+initDefaultDates();
+loadIssuerProfile();
 renderItemsEditor();
 updateProUI();

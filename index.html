@@ -54,7 +54,13 @@
       </div>
 
       <div class="field">
-        <label>From (Your Name / Studio)</label>
+        <div class="label-row">
+          <label for="fromName">From (Your Name / Studio)</label>
+          <div class="save-meta">
+            <span class="saved-pill" id="savedBadge" title="Stored only in your browser's localStorage">✓ Auto-saved locally</span>
+            <button type="button" class="btn-link" id="resetIssuerBtn" title="Clear saved studio details">Reset</button>
+          </div>
+        </div>
         <input id="fromName" type="text" value="Alex Chen Studio" />
         <textarea id="fromDetails" rows="2">hello@alexstudio.dev
 PayPal / Wise: payments@alexstudio.dev</textarea>
@@ -170,7 +176,7 @@ San Francisco, CA</textarea>
       <ul class="perks">
         <li>✓ Remove watermark from all PDF invoices</li>
         <li>✓ Unlock 4 Executive Templates (Swiss Minimal, Stripe Clean, Dark Slate, Agency Bold)</li>
-        <li>✓ Auto-saves your studio details locally for 10-second repeat invoicing</li>
+        <li>✓ Lifetime access to all future executive templates & updates</li>
       </ul>
       <div class="field">
         <label>Gumroad License Key</label>
