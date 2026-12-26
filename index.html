@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuickInvoice Studio — Free Instant Freelance Invoice PDF Generator</title>
-  <meta name="description" content="Create clean, professional PDF invoices in 30 seconds. 100% browser-side, zero signup, multi-currency (USD/EUR/GBP/CNY). Built for freelancers & indie makers." />
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Create clean, professional PDF invoices in 30 seconds. 100% browser-side, zero signup, 4 languages (EN/ZH/JA/ES), local history &amp; Tax Season CSV export." />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -17,6 +17,12 @@
       </div>
     </div>
     <div class="top-actions">
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="es">ES</option>
+      </select>
       <button class="btn-ghost" id="openLicenseBtn">Have a Pro Key?</button>
       <a class="btn-pro" id="buyProLink" href="https://wshuai4.gumroad.com/l/quickinvoice-pro" target="_blank" rel="noopener">Unlock Pro — $9 Lifetime</a>
     </div>
@@ -25,13 +31,26 @@
   <main class="workspace">
     <!-- Left Editor -->
     <section class="panel editor no-print">
+      <!-- Local Invoice History Vault -->
+      <div class="history-box">
+        <div class="label-row">
+          <span class="history-title" id="lblHistory">Saved Invoices (<span id="histCount">0</span>/<span id="histLimit">3</span>)</span>
+          <div class="save-meta">
+            <button type="button" class="btn-mini" id="saveInvBtn">Save</button>
+            <button type="button" class="btn-mini" id="nextInvBtn">Next #</button>
+            <button type="button" class="btn-mini pro-btn" id="exportCsvBtn">CSV 🔒</button>
+          </div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+
       <div class="row-2">
         <div class="field">
-          <label>Invoice #</label>
+          <label id="lblInvNum">Invoice #</label>
           <input id="invNumber" type="text" value="INV-2026-001" />
         </div>
         <div class="field">
-          <label>Currency</label>
+          <label id="lblCurrency">Currency</label>
           <select id="currency">
             <option value="$">USD ($)</option>
             <option value="€">EUR (€)</option>
@@ -44,21 +63,21 @@
 
       <div class="row-2">
         <div class="field">
-          <label>Issue Date</label>
-          <input id="issueDate" type="date" value="2026-12-20" />
+          <label id="lblIssueDate">Issue Date</label>
+          <input id="issueDate" type="date" value="2026-12-26" />
         </div>
         <div class="field">
-          <label>Due Date</label>
-          <input id="dueDate" type="date" value="2026-12-27" />
+          <label id="lblDueDate">Due Date</label>
+          <input id="dueDate" type="date" value="2027-01-02" />
         </div>
       </div>
 
       <div class="field">
         <div class="label-row">
-          <label for="fromName">From (Your Name / Studio)</label>
+          <label for="fromName" id="lblFrom">From (Your Name / Studio)</label>
           <div class="save-meta">
             <span class="saved-pill" id="savedBadge" title="Stored only in your browser's localStorage">✓ Auto-saved locally</span>
-            <button type="button" class="btn-link" id="resetIssuerBtn" title="Clear saved studio details">Reset</button>
+            <button type="button" class="btn-link" id="resetIssuerBtn">Reset</button>
           </div>
         </div>
         <input id="fromName" type="text" value="Alex Chen Studio" />
@@ -67,46 +86,47 @@ PayPal / Wise: payments@alexstudio.dev</textarea>
       </div>
 
       <div class="field">
-        <label>Bill To (Client)</label>
+        <label id="lblBillTo">Bill To (Client)</label>
         <input id="toName" type="text" value="Acme Corp" />
         <textarea id="toDetails" rows="2">billing@acmecorp.com
 San Francisco, CA</textarea>
       </div>
 
       <div class="field">
-        <label>Line Items</label>
+        <label id="lblItems">Line Items</label>
         <div id="itemsList" class="items-list"></div>
         <button type="button" class="btn-add" id="addItemBtn">+ Add Line Item</button>
       </div>
 
       <div class="row-2">
         <div class="field">
-          <label>Tax (%)</label>
+          <label id="lblTax">Tax (%)</label>
           <input id="taxRate" type="number" min="0" max="100" step="0.5" value="0" />
         </div>
         <div class="field">
-          <label>Discount (%)</label>
+          <label id="lblDiscount">Discount (%)</label>
           <input id="discountRate" type="number" min="0" max="100" step="0.5" value="0" />
         </div>
       </div>
 
       <div class="field">
-        <label>Payment Notes / Terms</label>
+        <label id="lblNotes">Payment Notes / Terms</label>
         <textarea id="notes" rows="2">Thank you for your business! Please complete payment within 7 days.</textarea>
       </div>
 
       <div class="field">
-        <label>Template Style <span class="hint">(🔒 = Pro)</span></label>
+        <label id="lblTemplate">Template Style <span class="hint">(🔒 = Pro)</span></label>
         <div class="style-pills" id="styleGroup"></div>
       </div>
 
       <label class="checkbox-row">
         <input type="checkbox" id="hideWatermark" />
-        <span>Remove footer watermark <span class="pro-pill">PRO</span></span>
+        <span id="lblRemoveWm">Remove footer watermark</span> <span class="pro-pill">PRO</span>
       </label>
 
       <div class="action-row">
         <button class="btn-primary" id="printPdfBtn">Save / Print Clean PDF</button>
+        <span class="toast" id="statusToast"></span>
       </div>
     </section>
 
@@ -115,7 +135,7 @@ San Francisco, CA</textarea>
       <div class="invoice-paper style-classic" id="invoicePaper">
         <div class="inv-header">
           <div>
-            <h1 class="inv-title">INVOICE</h1>
+            <h1 class="inv-title" id="pDocTitle">INVOICE</h1>
             <div class="inv-num" id="pInvNumber">INV-2026-001</div>
           </div>
           <div class="inv-from">
@@ -126,37 +146,37 @@ San Francisco, CA</textarea>
 
         <div class="inv-meta">
           <div>
-            <div class="meta-label">BILL TO</div>
+            <div class="meta-label" id="pBillToLabel">BILL TO</div>
             <div class="strong" id="pToName">Acme Corp</div>
             <div class="pre" id="pToDetails"></div>
           </div>
           <div class="meta-dates">
-            <div><span class="meta-label">ISSUE DATE:</span> <span id="pIssueDate">2026-12-20</span></div>
-            <div><span class="meta-label">DUE DATE:</span> <span id="pDueDate">2026-12-27</span></div>
+            <div><span class="meta-label" id="pIssueLabel">ISSUE DATE:</span> <span id="pIssueDate">2026-12-26</span></div>
+            <div><span class="meta-label" id="pDueLabel">DUE DATE:</span> <span id="pDueDate">2027-01-02</span></div>
           </div>
         </div>
 
         <table class="inv-table">
           <thead>
             <tr>
-              <th>Description</th>
-              <th class="num">Qty</th>
-              <th class="num">Rate</th>
-              <th class="num">Amount</th>
+              <th id="pColDesc">Description</th>
+              <th class="num" id="pColQty">Qty</th>
+              <th class="num" id="pColRate">Rate</th>
+              <th class="num" id="pColAmt">Amount</th>
             </tr>
           </thead>
           <tbody id="pItemsBody"></tbody>
         </table>
 
         <div class="inv-totals">
-          <div class="tot-row"><span>Subtotal</span><span id="pSubtotal">$0.00</span></div>
-          <div class="tot-row hidden" id="discountRow"><span>Discount</span><span id="pDiscount">-$0.00</span></div>
-          <div class="tot-row hidden" id="taxRow"><span>Tax</span><span id="pTax">$0.00</span></div>
-          <div class="tot-row grand"><span>Total Due</span><span id="pTotal">$0.00</span></div>
+          <div class="tot-row"><span id="pSubLabel">Subtotal</span><span id="pSubtotal">$0.00</span></div>
+          <div class="tot-row hidden" id="discountRow"><span id="pDiscLabel">Discount</span><span id="pDiscount">-$0.00</span></div>
+          <div class="tot-row hidden" id="taxRow"><span id="pTaxLabel">Tax</span><span id="pTax">$0.00</span></div>
+          <div class="tot-row grand"><span id="pTotalLabel">Total Due</span><span id="pTotal">$0.00</span></div>
         </div>
 
         <div class="inv-notes">
-          <div class="meta-label">NOTES & PAYMENT INSTRUCTIONS</div>
+          <div class="meta-label" id="pNotesLabel">NOTES &amp; PAYMENT INSTRUCTIONS</div>
           <div class="pre" id="pNotes"></div>
         </div>
 
@@ -169,17 +189,18 @@ San Francisco, CA</textarea>
   <div class="modal-backdrop hidden no-print" id="licenseModal">
     <div class="modal">
       <div class="modal-head">
-        <h3>Unlock QuickInvoice Pro ($9 Lifetime)</h3>
+        <h3 id="modalTitle">Unlock QuickInvoice Pro ($9 Lifetime)</h3>
         <button class="close-btn" id="closeModalBtn">×</button>
       </div>
-      <p class="modal-desc">One-time $9 payment. No monthly SaaS fees. 100% private in your browser.</p>
-      <ul class="perks">
+      <p class="modal-desc" id="modalDesc">One-time $9 payment. No monthly SaaS fees. 100% private in your browser.</p>
+      <ul class="perks" id="modalPerks">
         <li>✓ Remove watermark from all PDF invoices</li>
-        <li>✓ Unlock 4 Executive Templates (Swiss Minimal, Stripe Clean, Dark Slate, Agency Bold)</li>
-        <li>✓ Lifetime access to all future executive templates & updates</li>
+        <li>✓ Unlimited saved invoice history (localStorage)</li>
+        <li>✓ 1-Click Tax Season CSV export for bookkeeping</li>
+        <li>✓ Unlock 4 Executive Templates (Classic, Stripe Indigo, Dark Slate, Agency Bold)</li>
       </ul>
       <div class="field">
-        <label>Gumroad License Key</label>
+        <label id="lblLicenseKey">Gumroad License Key</label>
         <input id="licenseKeyInput" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
       </div>
       <div class="modal-actions">
@@ -191,9 +212,9 @@ San Francisco, CA</textarea>
   </div>
 
   <footer class="footer no-print">
-    <span>QuickInvoice Studio · 100% client-side, your financial data never leaves your browser. · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">All Free Tools</a> · <a href="https://cwshuai.github.io/snapcard-studio/" target="_blank" rel="noopener">SnapCard Studio</a> · <a href="https://cwshuai.github.io/threadsplit-studio/" target="_blank" rel="noopener">ThreadSplit Studio</a></span>
+    <span>QuickInvoice Studio · 100% client-side, your financial data never leaves your browser. · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">All Free Tools</a> · <a href="https://cwshuai.github.io/safemask-studio/" target="_blank" rel="noopener">SafeMask Studio</a> · <a href="https://cwshuai.github.io/snapcard-studio/" target="_blank" rel="noopener">SnapCard Studio</a></span>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
