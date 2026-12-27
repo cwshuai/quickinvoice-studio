@@ -16,7 +16,81 @@
   <meta name="twitter:title" content="QuickInvoice Studio — 30s Offline Multi-Currency PDF Invoices" />
   <meta name="twitter:description" content="Zero signup, 4 languages, local auto-save &amp; Tax Season CSV export." />
   <meta name="twitter:image" content="https://cwshuai.github.io/quickinvoice-studio/cover.jpg" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "QuickInvoice Studio",
+        "url": "https://cwshuai.github.io/quickinvoice-studio/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "description": "Free no-signup offline freelance PDF invoice generator in 4 languages (EN/ZH/JA/ES) with multi-currency support, localStorage invoice history, Paid/Unpaid tracking, and optional Tax Season CSV export.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "name": "Free Forever (No Signup, 3 Saved Invoices)"
+          },
+          {
+            "@type": "Offer",
+            "price": "9",
+            "priceCurrency": "USD",
+            "name": "Pro Lifetime License",
+            "url": "https://wshuai4.gumroad.com/l/quickinvoice-pro"
+          }
+        ],
+        "featureList": [
+          "No signup and no $20/mo subscription paywall",
+          "4 full languages: English, Simplified Chinese, Japanese, Spanish",
+          "5 currencies: USD, EUR, GBP, CNY/JPY, SGD",
+          "Local Invoice History Vault with Paid/Unpaid toggle and Next # auto-increment",
+          "1-Click Tax Season CSV export and 4 executive PDF themes (Pro)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is QuickInvoice Studio really free with no signup paywall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Create and print clean multi-currency PDF invoices immediately with zero account creation and zero bait-and-switch $15–$25/month subscriptions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is my client and invoice data stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "100% locally in your browser's localStorage. Your issuer details, client names, rates, and PayPal/Wise payment notes never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export invoices to CSV for tax season bookkeeping?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The optional $9 one-time Pro lifetime license unlocks unlimited saved invoice history, 1-click Tax Season CSV export, 4 executive PDF themes, and footer watermark removal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it support 4 languages and multiple currencies (免费离线开发票软件)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Switch instantly between EN, 中文, 日本語, and ES with USD, EUR, GBP, CNY/JPY, and SGD currency formatting."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -221,6 +295,43 @@ San Francisco, CA</textarea>
       <p class="modal-msg" id="licenseMsg"></p>
     </div>
   </div>
+
+  <section class="seo-guide no-print" aria-label="About QuickInvoice Studio and FAQ">
+    <h2>Why Freelancers Switch to QuickInvoice Studio</h2>
+    <div class="seo-grid">
+      <div class="seo-card">
+        <h3>No $20/mo Bait-and-Switch Paywalls</h3>
+        <p>Skip sites that let you spend 10 minutes typing an invoice only to lock the PDF download behind a forced signup and monthly subscription.</p>
+      </div>
+      <div class="seo-card">
+        <h3>Private Local History &amp; Auto-Increment</h3>
+        <p>Your client details, rates, and payment notes stay in browser localStorage. Track Paid/Unpaid invoices and click Next # to increment invoice numbers automatically.</p>
+      </div>
+      <div class="seo-card">
+        <h3>4 Languages &amp; Tax Season CSV Export</h3>
+        <p>Instant PDF invoices in EN, 中文, 日本語, and ES across USD, EUR, GBP, CNY/JPY, and SGD—with optional $9 lifetime Pro unlocking unlimited history and 1-click CSV bookkeeping export.</p>
+      </div>
+    </div>
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Is this free freelance invoice generator really no-signup?</summary>
+        <p>Yes. Open the page, fill in your line items, and click Save / Print Clean PDF in under 30 seconds—zero account or credit card required.</p>
+      </details>
+      <details>
+        <summary>Does QuickInvoice Studio store my financial data on a cloud server?</summary>
+        <p>No. Everything runs locally in your browser. Saved issuer info and invoice history remain strictly inside your browser's localStorage.</p>
+      </details>
+      <details>
+        <summary>支持中文和免费离线导出 PDF 发票吗 (免费离线开发票软件)？</summary>
+        <p>支持。右上角一键切换 EN / 中文 / 日本語 / ES 四种语言与多币种格式，断网本地即可生成矢量清晰的 PDF 发票。</p>
+      </details>
+      <details>
+        <summary>How does the optional $9 Pro lifetime upgrade help at tax season?</summary>
+        <p>Pro removes the footer watermark, removes the 3-invoice local history limit, unlocks 4 executive PDF themes, and adds 1-click CSV export for accountants and tax filings—paid once, never monthly.</p>
+      </details>
+    </div>
+  </section>
 
   <footer class="footer no-print">
     <span>QuickInvoice Studio · 100% client-side, your financial data never leaves your browser. · <a href="https://cwshuai.github.io/" target="_blank" rel="noopener">All Free Tools</a> · <a href="https://cwshuai.github.io/safemask-studio/" target="_blank" rel="noopener">SafeMask Studio</a> · <a href="https://cwshuai.github.io/snapcard-studio/" target="_blank" rel="noopener">SnapCard Studio</a></span>
