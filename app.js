@@ -1,5 +1,5 @@
-// QuickInvoice Studio v2.0 — 4-Language Offline Invoice PDF Generator + Local History Vault + Tax Season CSV
-const GUMROAD_PRODUCT_ID = "uQUS4_ev5MjzhP3QrKJ0WQ==";
+// QuickInvoice Studio v2.1 — 4-Language Offline Invoice PDF Generator + Live Pro Preview + Universal $9 Key
+const ACCEPTED_PRODUCT_IDS = ["uQUS4_ev5MjzhP3QrKJ0WQ==", "VwQe7LOCESoxP35LSu0eTg=="];
 const ISSUER_STORAGE_KEY = "qi_issuer_v1";
 const HISTORY_STORAGE_KEY = "qi_history_v1";
 const LANG_STORAGE_KEY = "qi_lang";
@@ -46,14 +46,17 @@ const I18N = {
     taxLabel: "Tax",
     totalLabel: "Total Due",
     notesLabel: "NOTES & PAYMENT INSTRUCTIONS",
-    modalTitle: "Unlock QuickInvoice Pro ($9 Lifetime)",
-    modalDesc: "One-time $9 payment. No monthly SaaS fees. 100% private in your browser.",
+    modalTitle: "Unlock All-Access Pro ($9 Lifetime)",
+    modalDesc: "One-time $9 payment (vs $240/yr cloud SaaS). Unlocks BOTH QuickInvoice Pro AND SafeMask Pro forever — 100% private in your browser.",
     perks: [
-      "✓ Remove watermark from all PDF invoices",
-      "✓ Unlimited saved invoice history (localStorage)",
-      "✓ 1-Click Tax Season CSV export for bookkeeping",
-      "✓ Unlock 4 Executive Templates (Classic, Stripe Indigo, Dark Slate, Agency Bold)",
+      "✓ Remove watermark from all PDF invoices & unlock 4 Executive Themes",
+      "✓ Unlimited saved invoice history + 1-Click Tax Season CSV export",
+      "✓ BONUS: Same key also unlocks SafeMask Pro (batch EXIF + tiled watermark + resize)",
+      "✓ Lifetime updates — zero recurring subscriptions ever",
     ],
+    proPreviewText: "Previewing Pro feature — unlock clean export + unlimited history + CSV for $9 once (also unlocks SafeMask Pro).",
+    backToFree: "Back to Free",
+    previewExportGate: "You're previewing a Pro theme/option! Unlock for $9 once (also unlocks SafeMask Pro), or switch back to Classic Clean for free export.",
     licenseKey: "Gumroad License Key",
     activate: "Activate Pro",
     getKey: "Get License Key ($9)",
@@ -105,14 +108,17 @@ const I18N = {
     taxLabel: "税费",
     totalLabel: "应付总额",
     notesLabel: "备注与付款方式",
-    modalTitle: "解锁 QuickInvoice Pro（$9 终身买断）",
-    modalDesc: "一次付费 $9，告别每月 $15–$25 订阅费。财务数据 100% 留在浏览器本地。",
+    modalTitle: "解锁全站通用 Pro（$9 终身买断）",
+    modalDesc: "一次付费 $9（对比云端 SaaS $240/年）。同一个激活码同时永久解锁 QuickInvoice Pro 与 SafeMask Pro，财务数据 100% 留本地。",
     perks: [
-      "✓ 彻底移除所有导出 PDF 的底部水印",
-      "✓ 无限条本地历史发票记录（localStorage 隐私存储）",
-      "✓ 一键导出报税季 CSV 账单汇总表",
-      "✓ 解锁 4 套高质感商务发票模板",
+      "✓ 彻底移除导出 PDF 底部水印 + 解锁 4 套高质感模板",
+      "✓ 无限条本地历史发票记录 + 一键导出报税季 CSV",
+      "✓ 附赠：同码通用解锁 SafeMask Pro（批量去 EXIF + 满屏水印 + 缩放）",
+      "✓ 终身免费更新，永无月费",
     ],
+    proPreviewText: "正在实时预览 Pro 效果 — $9 一次买断解锁纯净导出 + 无限历史 + CSV（同码解锁 SafeMask Pro）",
+    backToFree: "切回免费版",
+    previewExportGate: "当前使用了 Pro 模板/去水印预览。$9 一次买断即可解锁纯净导出（同码解锁 SafeMask Pro），也可切回 Classic Clean 免费导出。",
     licenseKey: "输入 Gumroad 授权密钥",
     activate: "立即激活 Pro",
     getKey: "获取授权密钥 ($9)",
@@ -164,14 +170,17 @@ const I18N = {
     taxLabel: "税額",
     totalLabel: "ご請求合計",
     notesLabel: "備考・お支払い方法",
-    modalTitle: "QuickInvoice Pro 解除（$9 買い切り）",
-    modalDesc: "一度きりの$9購入。月額課金ゼロ、請求データはブラウザ内のみ。",
+    modalTitle: "全ツール共通 Pro 解除（$9 買い切り）",
+    modalDesc: "一度きりの$9購入（年間$240のSaaS不要）。同一キーで QuickInvoice Pro と SafeMask Pro の両方を永久解除。",
     perks: [
-      "✓ PDFフッターの透かしを完全削除",
-      "✓ 請求書履歴の無制限ローカル保存",
-      "✓ 確定申告向けCSV一括エクスポート",
-      "✓ 4種のビジネス向け請求書テンプレート解除",
+      "✓ PDF透かし完全削除 + 4種のビジネス向けテンプレート",
+      "✓ 請求書履歴の無制限保存 + 確定申告向けCSV一括出力",
+      "✓ 特典：SafeMask Pro（一括EXIF削除・全面透かし）も同時解除",
+      "✓ 今後のアップデートも追加料金ゼロ",
     ],
+    proPreviewText: "Pro機能をプレビュー中 — $9買い切りで透かし無し出力＋無制限保存＋CSV（SafeMask Proも同時解除）",
+    backToFree: "無料版に戻す",
+    previewExportGate: "Proテンプレート／透かし削除をプレビュー中です。$9買い切りで解除、または Classic Clean で無料出力できます。",
     licenseKey: "Gumroad ライセンスキー",
     activate: "Proを有効化",
     getKey: "キーを購入 ($9)",
@@ -223,14 +232,17 @@ const I18N = {
     taxLabel: "Impuesto",
     totalLabel: "Total a pagar",
     notesLabel: "NOTAS E INSTRUCCIONES DE PAGO",
-    modalTitle: "Desbloquea QuickInvoice Pro ($9 Único)",
-    modalDesc: "Pago único de $9. Sin cuotas mensuales. 100% privado en tu navegador.",
+    modalTitle: "Desbloquea Pro Todo-en-Uno ($9 Único)",
+    modalDesc: "Pago único de $9 (vs $240/año en SaaS). La misma clave desbloquea QuickInvoice Pro y SafeMask Pro de por vida.",
     perks: [
-      "✓ Sin marca de agua en todas tus facturas PDF",
-      "✓ Historial local ilimitado de facturas",
-      "✓ Exportación CSV de 1 clic para impuestos",
-      "✓ 4 plantillas ejecutivas desbloqueadas",
+      "✓ Sin marca de agua PDF + 4 plantillas ejecutivas",
+      "✓ Historial local ilimitado + exportación CSV fiscal",
+      "✓ EXTRA: Incluye SafeMask Pro (EXIF por lotes + cuadrícula anti-IA)",
+      "✓ Actualizaciones incluidas de por vida",
     ],
+    proPreviewText: "Vista previa Pro — desbloquea exportación limpia + historial ilimitado + CSV por $9 único (incluye SafeMask Pro).",
+    backToFree: "Volver a Gratis",
+    previewExportGate: "Estás previsualizando una función Pro. Desbloquéala por $9 único o vuelve a Classic Clean gratis.",
     licenseKey: "Clave de licencia Gumroad",
     activate: "Activar Pro",
     getKey: "Obtener clave ($9)",
@@ -304,7 +316,7 @@ if (typeof document !== "undefined") {
 
   let state = {
     lang: detectLang(),
-    isPro: localStorage.getItem("qi_pro") === "1",
+    isPro: localStorage.getItem("qi_pro") === "1" || localStorage.getItem("sm_pro") === "1",
     style: "classic",
     items: [
       { desc: "UI/UX Design & Landing Page", qty: 1, rate: 450 },
@@ -368,7 +380,14 @@ if (typeof document !== "undefined") {
     $("lblLicenseKey").textContent = t("licenseKey");
     $("verifyKeyBtn").textContent = t("activate");
     $("modalBuyLink").textContent = t("getKey");
+    if ($("proPreviewText")) $("proPreviewText").textContent = t("proPreviewText");
+    if ($("proPreviewBuy")) $("proPreviewBuy").textContent = t("unlockPro");
+    if ($("resetFreePreviewBtn")) $("resetFreePreviewBtn").textContent = t("backToFree");
     renderHistory();
+  }
+
+  function usesProPreview() {
+    return !state.isPro && (state.style !== "classic" || $("hideWatermark").checked);
   }
 
   function renderStylePills() {
@@ -380,7 +399,6 @@ if (typeof document !== "undefined") {
       btn.className = "style-btn" + (state.style === s.id ? " active" : "");
       btn.textContent = s.name + (s.pro && !state.isPro ? " 🔒" : "");
       btn.onclick = () => {
-        if (s.pro && !state.isPro) { openModal(); return; }
         state.style = s.id;
         renderStylePills();
         renderPreview();
@@ -449,8 +467,9 @@ if (typeof document !== "undefined") {
     $("pTax").textContent = `${fmt(taxAmt)} (${taxPct}%)`;
     $("pTotal").textContent = fmt(total);
 
-    const hideWm = state.isPro && $("hideWatermark").checked;
-    $("pWatermark").classList.toggle("hidden", hideWm);
+    $("pWatermark").classList.toggle("hidden", $("hideWatermark").checked);
+    const bar = $("proPreviewBar");
+    if (bar) bar.classList.toggle("hidden", !usesProPreview());
   }
 
   function loadHistory() {
@@ -663,10 +682,25 @@ if (typeof document !== "undefined") {
   $("resetIssuerBtn").onclick = resetIssuerProfile;
   $("addItemBtn").onclick = () => { state.items.push({ desc: "Consulting / Design Service", qty: 1, rate: 100 }); renderItemsEditor(); renderPreview(); };
   $("hideWatermark").onchange = () => {
-    if (!state.isPro && $("hideWatermark").checked) { $("hideWatermark").checked = false; openModal(); return; }
     renderPreview();
   };
-  $("printPdfBtn").onclick = () => window.print();
+  if ($("resetFreePreviewBtn")) {
+    $("resetFreePreviewBtn").onclick = () => {
+      state.style = "classic";
+      $("hideWatermark").checked = false;
+      renderStylePills();
+      renderPreview();
+    };
+  }
+  $("printPdfBtn").onclick = () => {
+    if (usesProPreview()) {
+      openModal();
+      $("licenseMsg").style.color = "#fbbf24";
+      $("licenseMsg").textContent = t("previewExportGate");
+      return;
+    }
+    window.print();
+  };
   $("openLicenseBtn").onclick = openModal;
   $("closeModalBtn").onclick = closeModal;
   $("licenseModal").onclick = (e) => { if (e.target === $("licenseModal")) closeModal(); };
@@ -676,18 +710,23 @@ if (typeof document !== "undefined") {
     if (!key) { $("licenseMsg").style.color = "#f87171"; $("licenseMsg").textContent = "Please enter your Gumroad license key."; return; }
     $("licenseMsg").style.color = "#94a3b8"; $("licenseMsg").textContent = "Verifying...";
     try {
-      const res = await fetch("https://api.gumroad.com/v2/licenses/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ product_id: GUMROAD_PRODUCT_ID, license_key: key }),
-      });
-      const data = await res.json();
-      if (data.success && !data.purchase?.refunded && !data.purchase?.chargebacked) {
+      let valid = false;
+      for (const pid of ACCEPTED_PRODUCT_IDS) {
+        const res = await fetch("https://api.gumroad.com/v2/licenses/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ product_id: pid, license_key: key }),
+        });
+        const data = await res.json();
+        if (data.success && !data.purchase?.refunded && !data.purchase?.chargebacked) { valid = true; break; }
+      }
+      if (valid) {
         state.isPro = true;
         localStorage.setItem("qi_pro", "1");
+        localStorage.setItem("sm_pro", "1");
         $("hideWatermark").checked = true;
         $("licenseMsg").style.color = "#4ade80";
-        $("licenseMsg").textContent = "✓ Pro unlocked! Enjoy unlimited history & CSV export.";
+        $("licenseMsg").textContent = "✓ All-Access Pro unlocked! QuickInvoice + SafeMask active.";
         updateProUI();
         setTimeout(closeModal, 900);
       } else {
